@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Corner Café: Counter</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Corner Café <span>Counter</span></h1>
+    </header>
+
+    <main>
+      <section id="login" hidden>
+        <h2>Staff login</h2>
+        <form id="login-form">
+          <label for="username">Username</label>
+          <input id="username" name="username" autocomplete="username" required />
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required />
+          <button type="submit">Log in</button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <section id="board" hidden>
+        <div class="board-header">
+          <h2>Open orders</h2>
+          <button id="logout" type="button" class="secondary">Log out</button>
+        </div>
+        <p id="board-error" class="error" role="alert"></p>
+        <div id="board-content"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

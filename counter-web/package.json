@@ -1,0 +1,17 @@
+{
+  "name": "counter-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "counter-web: the Corner Café's open-orders board, for baristas",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 5173"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

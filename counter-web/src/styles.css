@@ -1,0 +1,120 @@
+:root {
+  --coffee: #4a2c1f;
+  --cream: #f6efe6;
+  --foam: #fffaf3;
+  --amber: #b8641b;
+  --green: #2f6b3a;
+  font-family: system-ui, sans-serif;
+  color: var(--coffee);
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: var(--coffee);
+  color: var(--foam);
+  padding: 1rem 2rem;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+header span {
+  font-weight: 400;
+  opacity: 0.8;
+}
+
+main {
+  padding: 2rem;
+}
+
+#login {
+  max-width: 20rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--coffee);
+  border-radius: 0.25rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 0.25rem;
+  background: var(--amber);
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--coffee);
+  border: 1px solid var(--coffee);
+}
+
+.error {
+  color: #9b1c1c;
+  min-height: 1.5em;
+}
+
+.board-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.ticket {
+  background: var(--foam);
+  border-top: 0.5rem solid var(--amber);
+  border-radius: 0.25rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.15);
+}
+
+.ticket-preparing {
+  border-top-color: var(--green);
+}
+
+.ticket-ready {
+  border-top-color: var(--coffee);
+}
+
+.ticket h2 {
+  margin: 0;
+}
+
+.ticket-status {
+  margin: 0.25rem 0;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.05em;
+}
+
+.ticket-items {
+  padding-left: 1.25rem;
+}
+
+.empty {
+  font-style: italic;
+}

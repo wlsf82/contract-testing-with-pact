@@ -1,0 +1,17 @@
+{
+  "name": "cafe-pwa",
+  "version": "1.0.0",
+  "private": true,
+  "description": "cafe-pwa: the Corner Café's app for customers",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "vite --port 5174"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "vite": "^8.4.2"
+  }
+}

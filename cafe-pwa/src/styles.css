@@ -1,0 +1,141 @@
+:root {
+  --coffee: #4a2c1f;
+  --cream: #f6efe6;
+  --foam: #fffaf3;
+  --amber: #b8641b;
+  --muted: #6b5a50;
+  font-family: system-ui, sans-serif;
+  color: var(--coffee);
+  background: var(--cream);
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  background: var(--coffee);
+  color: var(--foam);
+  padding: 1rem;
+  text-align: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+main {
+  max-width: 32rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h2 {
+  font-size: 1.1rem;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+button {
+  font: inherit;
+  padding: 0.6rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: var(--amber);
+  color: white;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--coffee);
+  border: 1px solid var(--coffee);
+}
+
+button.small {
+  padding: 0 0.6rem;
+  margin-left: 0.5rem;
+}
+
+.menu-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.5rem;
+  background: var(--foam);
+  color: var(--coffee);
+  border: 1px solid #e3d5c5;
+}
+
+.menu-item:disabled {
+  color: var(--muted);
+  background: #ece4da;
+}
+
+.basket {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--foam);
+  border-radius: 0.5rem;
+}
+
+.basket form {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.basket li {
+  margin-bottom: 0.4rem;
+}
+
+input {
+  font: inherit;
+  padding: 0.5rem;
+  border: 1px solid var(--coffee);
+  border-radius: 0.5rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.error {
+  color: #9b1c1c;
+}
+
+.headline {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.progress {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.25rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.progress li {
+  padding-top: 0.6rem;
+  border-top: 0.4rem solid #e3d5c5;
+  color: var(--muted);
+}
+
+.progress li.done {
+  border-top-color: var(--amber);
+  color: var(--coffee);
+  font-weight: 600;
+}

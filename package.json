@@ -1,0 +1,22 @@
+{
+  "name": "contract-testing-with-pact",
+  "version": "1.0.0",
+  "private": true,
+  "description": "The Corner Café: one API and two apps, for the Contract Testing with Pact course of the Talking About Testing School.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "api",
+    "counter-web",
+    "cafe-pwa"
+  ],
+  "scripts": {
+    "dev": "concurrently --names api,counter,pwa --prefix-colors yellow,cyan,magenta \"npm run dev -w api\" \"npm run dev -w counter-web\" \"npm run dev -w cafe-pwa\""
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "concurrently": "^10.1.0"
+  }
+}
