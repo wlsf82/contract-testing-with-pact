@@ -8,10 +8,13 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "dev": "vite --port 5174"
+    "dev": "vite --port 5174",
+    "test": "vitest run"
   },
   "license": "MIT",
   "devDependencies": {
-    "vite": "^8.4.2"
+    "@pact-foundation/pact": "^17.1.4",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   }
 }
