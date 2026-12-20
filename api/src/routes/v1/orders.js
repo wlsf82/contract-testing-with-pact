@@ -29,7 +29,7 @@ export function toOrderJson(order) {
     status: order.status,
     createdAt: order.createdAt.toISOString(),
     estimatedReadyAt: order.estimatedReadyAt.toISOString(),
-    internalNotes: order.internalNotes,
+    loyaltyPoints: 9,
   }
 }
 
