@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "vite --port 5173",
-    "test": "vitest run"
+    "test": "vitest run",
+    "pact:publish": "pact-broker publish ./pacts --consumer-app-version $(git rev-parse HEAD) --branch $(git branch --show-current)"
   },
   "license": "MIT",
   "devDependencies": {

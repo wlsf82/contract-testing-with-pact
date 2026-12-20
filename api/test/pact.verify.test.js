@@ -1,5 +1,5 @@
 import { describe, it, beforeAll, afterAll } from 'vitest'
-import path from 'node:path'
+import { execSync } from 'node:child_process'
 import { Verifier } from '@pact-foundation/pact'
 import { app } from '../src/app.js'
 import { store } from '../src/store.js'
@@ -7,6 +7,9 @@ import { store } from '../src/store.js'
 let server
 let baseUrl
 let token
+
+const gitSha = execSync('git rev-parse HEAD').toString().trim()
+const gitBranch = execSync('git branch --show-current').toString().trim()
 
 beforeAll(async () => {
   server = app.listen(0)
@@ -37,10 +40,11 @@ describe('cafe-api', () => {
     await new Verifier({
       provider: 'cafe-api',
       providerBaseUrl: baseUrl,
-      pactUrls: [
-        path.resolve('../cafe-pwa/pacts/cafe-pwa-cafe-api.json'),
-        path.resolve('../counter-web/pacts/counter-web-cafe-api.json'),
-      ],
+      pactBrokerUrl: process.env.PACT_BROKER_BASE_URL,
+      consumerVersionSelectors: [{ mainBranch: true }, { deployedOrReleased: true }],
+      publishVerificationResult: true,
+      providerVersion: gitSha,
+      providerVersionBranch: gitBranch,
       stateHandlers,
       beforeEach: async () => {
         store.reset()
