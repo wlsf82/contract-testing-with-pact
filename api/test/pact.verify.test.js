@@ -45,6 +45,8 @@ describe('cafe-api', () => {
       publishVerificationResult: true,
       providerVersion: gitSha,
       providerVersionBranch: gitBranch,
+      enablePending: true,
+      includeWipPactsSince: '2026-01-01',
       stateHandlers,
       beforeEach: async () => {
         store.reset()
