@@ -33,7 +33,8 @@ export function toOrderJson(order) {
   }
 }
 
-function invalidOrderBody(body) {
+// Shared with version 2, which accepts the same order body.
+export function invalidOrderBody(body) {
   const { customerName, items } = body ?? {}
   if (typeof customerName !== 'string' || customerName.trim() === '') {
     return 'customerName is required'

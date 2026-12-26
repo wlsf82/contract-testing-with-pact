@@ -1,6 +1,7 @@
 import express from 'express'
 import { health } from './routes/health.js'
 import { v1 } from './routes/v1/index.js'
+import { v2 } from './routes/v2/index.js'
 
 // The two apps that call the API from a browser.
 const ALLOWED_ORIGINS = ['http://localhost:5173', 'http://localhost:5174']
@@ -25,6 +26,7 @@ app.use(express.json())
 
 app.use(health)
 app.use('/v1', v1)
+app.use('/v2', v2)
 
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' })

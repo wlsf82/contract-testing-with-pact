@@ -33,6 +33,9 @@ const stateHandlers = {
   'a staff member exists': async ({ username, password }) => {
     store.addStaff(username, password)
   },
+  'a store exists': async ({ storeId }) => {
+    if (!store.findStore(storeId)) throw new Error(`No store called ${storeId} in the seed`)
+  },
 }
 
 describe('cafe-api', () => {
