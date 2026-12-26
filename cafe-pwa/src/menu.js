@@ -28,7 +28,10 @@ export function renderMenu(container, { items, onPlaceOrder }) {
 
   function renderBasket() {
     const lines = [...basket.values()]
-    const total = lines.reduce((sum, { item, quantity }) => sum + item.price * quantity, 0)
+    // Every item of a store's menu is priced in the same currency.
+    const currency = items[0]?.price.currency
+    const amount = lines.reduce((sum, { item, quantity }) => sum + Number(item.price.amount) * quantity, 0)
+    const total = { amount: amount.toFixed(2), currency }
 
     const nameInput = element('input', {
       id: 'customer-name',

@@ -4,7 +4,7 @@
 
 // Bump the version with every release. Each installed copy of the app keeps the
 // version it was installed with until its user opens it again.
-const VERSION = '1.0.0'
+const VERSION = '2.0.0'
 const CACHE = `corner-cafe-shell-${VERSION}`
 
 const SHELL = ['/', '/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png']

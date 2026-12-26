@@ -1,5 +1,6 @@
-export function formatPrice(amount) {
-  return `$${amount.toFixed(2)}`
+// Formats a version 2 price, { amount, currency }, in its own currency.
+export function formatPrice({ amount, currency }) {
+  return new Intl.NumberFormat('en-US', { style: 'currency', currency }).format(Number(amount))
 }
 
 export function formatTime(isoDate) {
