@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "vite --port 5174",
+    "pretest": "rm -rf pacts",
     "test": "vitest run",
     "pact:publish": "pact-broker publish ./pacts --consumer-app-version $(git rev-parse HEAD) --branch $(git branch --show-current)"
   },

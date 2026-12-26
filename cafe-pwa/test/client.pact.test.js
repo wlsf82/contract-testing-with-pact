@@ -2,23 +2,31 @@ import { describe, it, expect } from 'vitest'
 import { Pact, Matchers } from '@pact-foundation/pact'
 import { createCafeClient } from '../src/api/client.js'
 
-const { eachLike, string, integer, number, boolean, regex, iso8601DateTimeWithMillis } = Matchers
+const { eachLike, string, integer, boolean, regex, iso8601DateTimeWithMillis } = Matchers
 
 const provider = new Pact({ consumer: 'cafe-pwa', provider: 'cafe-api', logLevel: 'warn' })
 
+// Every price in version 2 is a money object: an amount with exactly two decimals, as a
+// string, and the currency of the store.
+const money = (amount, currency) => ({
+  amount: regex('^\\d+\\.\\d{2}$', amount),
+  currency: regex('^(USD|EUR|BRL)$', currency),
+})
+
 describe('the cafe-api contract', () => {
-  it('gets the menu', async () => {
+  it('gets the menu of a store', async () => {
     await provider
       .addInteraction()
-      .uponReceiving('a request for the menu')
-      .withRequest('GET', '/v1/menu')
+      .given('a store exists', { storeId: 'madrid' })
+      .uponReceiving('a request for the menu of a store')
+      .withRequest('GET', '/v2/stores/madrid/menu')
       .willRespondWith(200, (builder) => {
         builder.jsonBody({
           items: eachLike({
             id: string('flat-white'),
             name: string('Flat white'),
             category: regex('^(coffee|tea|pastry)$', 'coffee'),
-            price: number(4.5),
+            price: money('3.90', 'EUR'),
             available: boolean(true),
           }),
         })
@@ -26,10 +34,16 @@ describe('the cafe-api contract', () => {
       .executeTest(async (mockServer) => {
         const client = createCafeClient(mockServer.url)
 
-        const items = await client.getMenu()
+        const items = await client.getMenu('madrid')
 
         expect(items).toEqual([
-          { id: 'flat-white', name: 'Flat white', category: 'coffee', price: 4.5, available: true },
+          {
+            id: 'flat-white',
+            name: 'Flat white',
+            category: 'coffee',
+            price: { amount: '3.90', currency: 'EUR' },
+            available: true,
+          },
         ])
       })
   })
@@ -39,12 +53,12 @@ describe('the cafe-api contract', () => {
       .addInteraction()
       .given('an order exists', { id: 42, status: 'ready' })
       .uponReceiving('a request for a ready order')
-      .withRequest('GET', '/v1/orders/42')
+      .withRequest('GET', '/v2/orders/42')
       .willRespondWith(200, (builder) => {
         builder.jsonBody({
           id: integer(42),
           status: regex('^(received|preparing|ready|collected)$', 'ready'),
-          total: number(9),
+          total: money('7.80', 'EUR'),
           estimatedReadyAt: iso8601DateTimeWithMillis('2027-01-15T09:36:00.000Z'),
         })
       })
@@ -56,7 +70,7 @@ describe('the cafe-api contract', () => {
         expect(order).toEqual({
           id: 42,
           status: 'ready',
-          total: 9,
+          total: { amount: '7.80', currency: 'EUR' },
           estimatedReadyAt: '2027-01-15T09:36:00.000Z',
         })
       })
@@ -67,7 +81,7 @@ describe('the cafe-api contract', () => {
       .addInteraction()
       .given('no order exists with id 999')
       .uponReceiving('a request for an unknown order')
-      .withRequest('GET', '/v1/orders/999')
+      .withRequest('GET', '/v2/orders/999')
       .willRespondWith(404)
       .executeTest(async (mockServer) => {
         const client = createCafeClient(mockServer.url)
@@ -78,13 +92,14 @@ describe('the cafe-api contract', () => {
       })
   })
 
-  it('places an order', async () => {
+  it('places an order in Madrid', async () => {
     await provider
       .addInteraction()
       .given('the flat white is available')
-      .uponReceiving('a request to place an order')
-      .withRequest('POST', '/v1/orders', (builder) => {
+      .uponReceiving('a request to place an order in Madrid')
+      .withRequest('POST', '/v2/orders', (builder) => {
         builder.jsonBody({
+          storeId: 'madrid',
           customerName: 'Ana',
           items: [{ menuItemId: 'flat-white', quantity: 2 }],
         })
@@ -93,7 +108,7 @@ describe('the cafe-api contract', () => {
         builder.jsonBody({
           id: integer(42),
           status: regex('^(received|preparing|ready|collected)$', 'received'),
-          total: number(9),
+          total: money('7.80', 'EUR'),
           estimatedReadyAt: iso8601DateTimeWithMillis('2027-01-15T09:36:00.000Z'),
         })
       })
@@ -101,6 +116,7 @@ describe('the cafe-api contract', () => {
         const client = createCafeClient(mockServer.url)
 
         const order = await client.placeOrder({
+          storeId: 'madrid',
           customerName: 'Ana',
           items: [{ menuItemId: 'flat-white', quantity: 2 }],
         })
@@ -108,7 +124,7 @@ describe('the cafe-api contract', () => {
         expect(order).toEqual({
           id: 42,
           status: 'received',
-          total: 9,
+          total: { amount: '7.80', currency: 'EUR' },
           estimatedReadyAt: '2027-01-15T09:36:00.000Z',
         })
       })
