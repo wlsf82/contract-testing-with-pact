@@ -38,15 +38,20 @@ describe('the cafe-api contract', () => {
         builder.query({ status: 'open' }).headers({ Authorization: bearerToken })
       })
       .willRespondWith(200, (builder) => {
-        builder.jsonBody({
-          orders: eachLike({
-            id: integer(7),
-            customerName: string('Ana'),
-            items: eachLike({ name: string('Flat white'), quantity: integer(2) }),
-            status: regex('^(received|preparing|ready)$', 'received'),
-            createdAt: iso8601DateTimeWithMillis('2027-01-15T09:30:00.000Z'),
-          }),
-        })
+        builder
+          .headers({
+            Deprecation: regex('^@\\d+$', '@1799020800'),
+            Sunset: string('Thu, 30 Sep 2027 00:00:00 GMT'),
+          })
+          .jsonBody({
+            orders: eachLike({
+              id: integer(7),
+              customerName: string('Ana'),
+              items: eachLike({ name: string('Flat white'), quantity: integer(2) }),
+              status: regex('^(received|preparing|ready)$', 'received'),
+              createdAt: iso8601DateTimeWithMillis('2027-01-15T09:30:00.000Z'),
+            }),
+          })
       })
       .executeTest(async (mockServer) => {
         const client = createCounterClient(mockServer.url)
